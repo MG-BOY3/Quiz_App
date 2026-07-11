@@ -19,10 +19,19 @@
   font-weight: 500;
 }
 
+/* | Élément                                  | Police                     |
+| ---------------------------------------- | -------------------------- |
+| Grand titre ("Testez vos connaissances") | **Outfit Bold**            |
+| Navigation                               | **Poppins Medium**         |
+| Questions                                | **Poppins SemiBold**       |
+| Réponses                                 | **Inter Regular**          |
+| Boutons                                  | **Poppins Medium**         |
+| Statistiques                             | **Plus Jakarta Sans Bold** | */
+
+
 :root{
 
 }
-
 
 
 

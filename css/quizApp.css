@@ -30,7 +30,291 @@
 
 
 :root{
+    --acceuil-bg: #F5F7FB;
+    --geoAndArtLogoBg: #E0FAFA;
+    --scienceAndCultureKnlgBg: #EEF0FF;
+    --greenColorUsed: #6BD8DE;
+    --violetColorUsed: #5F6ED0;
+    --redColorUsed: #E74242;
+    --lightRedUsed: #F6F4F7;
+}
 
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+header{
+  padding: 5px 20px;
+  height: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+}
+
+.logoAndTitle{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  column-gap: 10px;
+}
+
+.logoContainer{
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, var(--violetColorUsed), var(--greenColorUsed));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+.logoContainer svg{
+  width: 20px;
+  height: 20px;
+}
+
+.currentPageTitle, .game_description h3{
+  padding: 5px 10px;
+  background-color: var(--scienceAndCultureKnlgBg);
+  color: var(--violetColorUsed);
+  border-radius: 25px;
+}
+
+.game_description h3{
+  width: 130px;
+  font-weight: normal;
+}
+
+#accueil_page{
+  display: none;
+  padding: 2% 10%;
+  height: 100vh;
+  background-color: var(--acceuil-bg);
+}
+
+.heroTitle{
+  font-size: 4rem;
+  margin: 20px 0;
+}
+
+.gameExplaining{
+  color: grey;
+}
+
+.gameRulesContainer{
+  margin: 40px 0;
+  display: flex;
+  /* justify-content: center;
+  align-items: center; */
+  column-gap: 20px;
+}
+
+.ruleContainer{
+  width: 200px;
+  height: 100px;
+  background-color: #fff;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  row-gap: 5px;
+}
+
+.ruleContainer svg{
+  width: 20px;
+  height: 20px;
+  color: var(--violetColorUsed);
+}
+
+.ruleContainer p{
+  color: grey;
+}
+
+.categoryTitle{
+  color: grey;
+  text-transform: uppercase;
+}
+
+.categoriesContainer{
+  margin: 30px 0;
+  width: 630px;
+  /* border: 1px solid red; */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.category{
+  padding-left: 20px;
+  width: 300px;
+  height: 100px;
+  background-color: #fff;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  column-gap: 10px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.category:hover{
+  background-color: var(--violetColorUsed);
+  color: #fff;
+}
+
+/* .category:focus{
+  background-color: var(--violetColorUsed);
+  color: #fff;
+} */
+
+.category svg{
+  padding: 5px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+
+.scienceLogoContainer svg, .brainLogoContainer svg{
+  background-color: var(--scienceAndCultureKnlgBg);
+  color: var(--violetColorUsed);
+}
+
+.category:hover svg{
+  color: #fff;
+  background: none;
+}
+
+.category:hover .category_desc p{
+  color: #ccc;
+}
+
+.globeLogoContainer svg, .litteratureLogoContainer svg{
+  background-color: var(--geoAndArtLogoBg);
+  color: var(--greenColorUsed);
+}
+
+.category_desc p{
+  color: grey;
+}
+
+.startBtn{
+  padding: 15px 0;
+  width: 620px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(to right, var(--violetColorUsed), var(--greenColorUsed));
+  background-color: red;
+  border-radius: 10px;
+  font-size: 1em;
+  font-weight: bolder;
+  color: #fff;
+}
+
+#main_page{
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  column-gap: 20px;
+  /* background-color: var(--acceuil-bg); */
+}
+
+.gameContainer{
+  width: 500px;
+  height: 500px;
+  /* background-color: var(--acceuil-bg); */
+  border-radius: 20px;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.gameContainerHeader{
+  height: 50px;
+  background-color: var(--acceuil-bg);
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.questionsNumberContainer{
+  display: flex;
+  align-items: center;
+  column-gap: 30px;
+}
+
+.questionsNumberContainer h5{
+  text-transform: uppercase;
+}
+
+.jaugeContainer{
+  width: 300px;
+  height: 6px;
+  background-color: #ccc;
+  border-radius: 20px;
+}
+
+.jauge{
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, var(--violetColorUsed), var(--greenColorUsed));
+  border-radius: 20px;
+}
+
+.questionContainer{
+  margin: 20px auto;
+  width: 450px;
+  height: 70px;
+  background-color: var(--violetColorUsed);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  padding-left: 20px;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.answerContainer{
+  width: 450px;
+  height: 50px;
+  background-color: var(--acceuil-bg);
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  display: flex;
+  align-items: center;
+  column-gap: 10px;
+  padding-left: 10px;
+  margin: auto;
+  margin-bottom: 5px;
+  cursor: pointer;
+}
+
+.alphabetLogoContainer p{
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #ccc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.isOff{
+  display: none;
+}
+
+.quitAndNextBtn{
+  margin-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 
@@ -43,31 +327,18 @@
 
 
 
+.informationContainer{
+  padding: 20px;
+  width: 300px;
+  height: 400px;
+  background-color: var(--acceuil-bg);
+  border-radius: 20px;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#result_page{
+  display: none;
+}
 
 
 

@@ -1,0 +1,259 @@
+@font-face{
+  font-family: "Inter18pt";
+  src: url("assets/fonts/Inter18pt-Regular.woff2") format("woff2"),
+  url("assets/fonts/Inter18pt-Regular.woff") format("woff");
+   font-weight: 400;
+}
+
+@font-face{
+  font-family: "Poppins";
+  src: url("assets/fonts/Poppins-SemiBold.woff2") format("woff2"),
+  url("assets/fonts/Poppins-SemiBold.woff") format("woff");
+  font-weight: 600;
+}
+
+@font-face{
+  font-family: "Poppins";
+  src: url("assets/fonts/Poppins-Medium.woff2") format("woff2"),
+  url("assets/fonts/Poppins-Medium.woff") format("woff");
+  font-weight: 500;
+}
+
+/* | Élément                                  | Police                     |
+| ---------------------------------------- | -------------------------- |
+| Grand titre ("Testez vos connaissances") | **Outfit Bold**            |
+| Navigation                               | **Poppins Medium**         |
+| Questions                                | **Poppins SemiBold**       |
+| Réponses                                 | **Inter Regular**          |
+| Boutons                                  | **Poppins Medium**         |
+| Statistiques                             | **Plus Jakarta Sans Bold** | */
+
+
+:root{
+    --acceuil-bg: #F5F7FB;
+    --main-game-bg: #F7F6F2;
+    --alphabetContainer-bg: #EEEDFE;
+    --geoAndArtLogoBg: #E0FAFA;
+    --scienceAndCultureKnlgBg: #EEF0FF;
+    --greenColorUsed: #6BD8DE;
+    --violetColorUsed: #5F6ED0;
+    --redColorUsed: #E74242;
+    --lightRedUsed: #F6F4F7;
+    --beautiful-white: #FAF8F3;
+}
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+header{
+  padding: 5px 20px;
+  height: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+}
+
+.logoAndTitle{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  column-gap: 10px;
+}
+
+.logoContainer{
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, var(--violetColorUsed), var(--greenColorUsed));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+.logoContainer svg{
+  width: 20px;
+  height: 20px;
+}
+
+.currentPageTitle, .game_description h3{
+  padding: 5px 10px;
+  background-color: var(--scienceAndCultureKnlgBg);
+  color: var(--violetColorUsed);
+  border-radius: 25px;
+}
+
+.game_description h3{
+  width: 130px;
+  font-weight: normal;
+}
+
+#accueil_page{
+  /* display: none; */
+  padding: 2% 10%;
+  height: 100vh;
+  background-color: var(--acceuil-bg);
+  transition: transform .5s ease;
+}
+
+#accueil_page.prevPageSlideOutAnimation{
+  transform: translateX(-1600px);
+}
+
+#accueil_page.prevPageHidden{
+  display: none;
+}
+
+.heroTitle{
+  font-size: 4rem;
+  margin: 20px 0;
+}
+
+.gameExplaining{
+  color: grey;
+}
+
+.gameRulesContainer{
+  margin: 40px 0;
+  display: flex;
+  /* justify-content: center;
+  align-items: center; */
+  column-gap: 20px;
+}
+
+.ruleContainer{
+  width: 200px;
+  height: 100px;
+  background-color: #fff;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  row-gap: 5px;
+}
+
+.ruleContainer svg{
+  width: 20px;
+  height: 20px;
+  color: var(--violetColorUsed);
+}
+
+.ruleContainer p{
+  color: grey;
+}
+
+.categoryTitle{
+  color: grey;
+  text-transform: uppercase;
+}
+
+.categoriesContainer{
+  margin: 30px 0;
+  width: 630px;
+  /* border: 1px solid red; */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.category{
+  padding-left: 20px;
+  width: 300px;
+  height: 100px;
+  background-color: #fff;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  column-gap: 10px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.category:hover{
+  background-color: var(--violetColorUsed);
+  color: #fff;
+}
+
+.category:focus{
+  background-color: var(--violetColorUsed);
+  color: #fff;
+}
+
+.green-bg:hover{
+  background-color: var(--greenColorUsed);
+}
+
+.green-bg:focus{
+  background-color: var(--greenColorUsed);
+}
+
+/* .category:focus{
+  background-color: var(--violetColorUsed);
+  color: #fff;
+} */
+
+.category svg{
+  padding: 5px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+
+.scienceLogoContainer svg, .brainLogoContainer svg{
+  background-color: var(--scienceAndCultureKnlgBg);
+  color: var(--violetColorUsed);
+}
+
+.globeLogoContainer svg, .litteratureLogoContainer svg{
+  background-color: var(--geoAndArtLogoBg);
+  color: var(--greenColorUsed);
+}
+
+.category:hover svg{
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--beautiful-white);
+}
+
+.category:focus svg{
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--beautiful-white);
+}
+
+.category:hover .category_desc p{
+  color: #ccc;
+}
+
+.category:focus .category_desc p{
+  color: #ccc;
+}
+
+.green-bg:hover .category_desc p{
+  color: var(--beautiful-white);
+}
+
+.green-bg:focus .category_desc p{
+  color: var(--beautiful-white);
+}
+
+.category_desc p{
+  color: grey;
+}
+
+.startBtn{
+  padding: 15px 0;
+  width: 620px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(to right, var(--violetColorUsed), var(--greenColorUsed));
+  border-radius: 10px;
+  font-size: 1em;
+  font-weight: bolder;
+  color: #fff;
+}
+

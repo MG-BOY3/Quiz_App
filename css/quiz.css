@@ -37,253 +37,36 @@
     --scienceAndCultureKnlgBg: #EEF0FF;
     --greenColorUsed: #6BD8DE;
     --violetColorUsed: #5F6ED0;
-    --redColorUsed: #E74242;
+    --redColorUsed: #ff3600;
     --lightRedUsed: #F6F4F7;
     --beautiful-white: #FAF8F3;
 }
 
-*{
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-header{
-  padding: 5px 20px;
-  height: 40px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: #fff;
-}
-
-.logoAndTitle{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  column-gap: 10px;
-}
-
-.logoContainer{
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: linear-gradient(to bottom, var(--violetColorUsed), var(--greenColorUsed));
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #fff;
-}
-
-.logoContainer svg{
-  width: 20px;
-  height: 20px;
-}
-
-.currentPageTitle, .game_description h3{
-  padding: 5px 10px;
-  background-color: var(--scienceAndCultureKnlgBg);
-  color: var(--violetColorUsed);
-  border-radius: 25px;
-}
-
-.game_description h3{
-  width: 130px;
-  font-weight: normal;
-}
-
-#accueil_page{
+#main_page{ 
   display: none;
-  padding: 2% 10%;
   height: 100vh;
-  background-color: var(--acceuil-bg);
-  /* transform: translateX(0); */
-  transition: transform .4s ease;
+  justify-content: center;
+  align-items: center;
+  column-gap: 20px;
+  background-color: var(--scienceAndCultureKnlgBg);
+  transform: translateX(1600px);
+  transition: transform .5s ease;
 }
 
-/* #accueil_page.nextPageAnimation{
+#main_page.NextPageDisplaying{
+  display: flex;
+}
+
+#main_page.NextPageSlideInAnimation{
   transform: translateX(0);
 }
- */
-/* #accueil_page.prevPageDisappeared{
-  display: none;
-} */
-
-.heroTitle{
-  font-size: 4rem;
-  margin: 20px 0;
-}
-
-.gameExplaining{
-  color: grey;
-}
-
-.gameRulesContainer{
-  margin: 40px 0;
-  display: flex;
-  /* justify-content: center;
-  align-items: center; */
-  column-gap: 20px;
-}
-
-.ruleContainer{
-  width: 200px;
-  height: 100px;
-  background-color: #fff;
-  border-radius: 20px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  row-gap: 5px;
-}
-
-.ruleContainer svg{
-  width: 20px;
-  height: 20px;
-  color: var(--violetColorUsed);
-}
-
-.ruleContainer p{
-  color: grey;
-}
-
-.categoryTitle{
-  color: grey;
-  text-transform: uppercase;
-}
-
-.categoriesContainer{
-  margin: 30px 0;
-  width: 630px;
-  /* border: 1px solid red; */
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.category{
-  padding-left: 20px;
-  width: 300px;
-  height: 100px;
-  background-color: #fff;
-  display: flex;
-  justify-content: start;
-  align-items: center;
-  column-gap: 10px;
-  border-radius: 20px;
-  cursor: pointer;
-  transition: all 0.4s ease;
-}
-
-.category:hover{
-  background-color: var(--violetColorUsed);
-  color: #fff;
-}
-
-.category:focus{
-  background-color: var(--violetColorUsed);
-  color: #fff;
-}
-
-.green-bg:hover{
-  background-color: var(--greenColorUsed);
-}
-
-.green-bg:focus{
-  background-color: var(--greenColorUsed);
-}
-
-/* .category:focus{
-  background-color: var(--violetColorUsed);
-  color: #fff;
-} */
-
-.category svg{
-  padding: 5px;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-}
-
-.scienceLogoContainer svg, .brainLogoContainer svg{
-  background-color: var(--scienceAndCultureKnlgBg);
-  color: var(--violetColorUsed);
-}
-
-.globeLogoContainer svg, .litteratureLogoContainer svg{
-  background-color: var(--geoAndArtLogoBg);
-  color: var(--greenColorUsed);
-}
-
-.category:hover svg{
-  background: rgba(255, 255, 255, 0.2);
-  color: var(--beautiful-white);
-}
-
-.category:focus svg{
-  background: rgba(255, 255, 255, 0.2);
-  color: var(--beautiful-white);
-}
-
-.category:hover .category_desc p{
-  color: #ccc;
-}
-
-.category:focus .category_desc p{
-  color: #ccc;
-}
-
-.green-bg:hover .category_desc p{
-  color: var(--beautiful-white);
-}
-
-.green-bg:focus .category_desc p{
-  color: var(--beautiful-white);
-}
-
-.category_desc p{
-  color: grey;
-}
-
-.startBtn{
-  padding: 15px 0;
-  width: 620px;
-  border: none;
-  cursor: pointer;
-  background: linear-gradient(to right, var(--violetColorUsed), var(--greenColorUsed));
-  border-radius: 10px;
-  font-size: 1em;
-  font-weight: bolder;
-  color: #fff;
-}
-
-#main_page{
-  /* width: 0; */
-  display: flex;
-  height: 100vh;
-  justify-content: center;
-  align-items: center;
-  column-gap: 20px;
-  background-color: var(--acceuil-bg);
-  /* transform: translateX(0); */
-  /* transition: transform .4s ease; */
-}
-
-/* #main_page.nextPageAnimation{
-  transform: translateX(-200px);
-}
-
-#main_page.prevPageDisappeared{
-  display: none;
-} */
 
 .gameContainer{
   width: 70%;
   height: 500px;
   /* background-color: var(--acceuil-bg); */
   border-radius: 20px;
-  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
   overflow: hidden;
   background-color: #fff;
 }
@@ -321,10 +104,14 @@ header{
 }
 
 .jauge{
-  width: 50%;
+  width: 20%;
   height: 100%;
   background: linear-gradient(to right, var(--violetColorUsed), var(--greenColorUsed));
   border-radius: 20px;
+}
+
+.jauge.jaugeAnimation{
+  animation: smoothEnergyQuestion .4s ease;
 }
 
 .questionContainer{
@@ -334,14 +121,17 @@ header{
   background-color: var(--violetColorUsed);
   border-radius: 20px;
   display: flex;
+  justify-content: center;
   align-items: center;
-  padding-left: 20px;
-  color: #fff;
+  /* padding-left: 20px; */
+  color: var(--beautiful-white);
   font-size: 1.2rem;
   font-weight: bold;
+  /* text-align: center; */
 }
 
 .answerContainer{
+  user-select: none;
   width: 80%;
   height: 50px;
   background-color: var(--acceuil-bg);
@@ -363,24 +153,33 @@ header{
 }
 
 .answerContainer:focus.isTrue{
+  border-width: 2px;
   border-color: var(--greenColorUsed);
   background-color: var(--geoAndArtLogoBg);
-  color: grey;
+  /* color: #000; */
 }
 
 .answerContainer:focus.isFalse{
+  border-width: 2px;
   border-color: var(--redColorUsed);
   background-color: var(--lightRedUsed);
-  color: grey;
 }
 
-.answerContainer:focus p{
-  background-color: var(--redColorUsed);
-  color: #fff;
+.answerContainer:focus .firstSuggestionContent, .answerContainer:focus .secondSuggestionContent, .answerContainer:focus .thirdSuggestionContent, .answerContainer:focus .forthSuggestionContent{
+  background: none;
 }
 
 .isTrue:focus p{
   background-color: var(--greenColorUsed);
+  color: #000;
+}
+
+.isFalse:focus p{
+  background-color: var(--redColorUsed);
+  color: var(--redColorUsed);
+}
+
+.isFalse:focus .alphabetLogoContainer p{
   color: #fff;
 }
 
@@ -388,20 +187,16 @@ header{
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background-color: var(--alphabetContainer-bg);
+  background-color: var(--scienceAndCultureKnlgBg);
+  color: var(--violetColorUsed);
+  background-color: var(--scienceAndCultureKnlgBg);
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.violetLetter{
-  color: var(--violetColorUsed);
-  background-color: var(--scienceAndCultureKnlgBg);
-}
-
-.greenLetter{
+.alphabetLogoContainer.greenLetter{
   color: var(--greenColorUsed);
-  background-color: var(--geoAndArtLogoBg);
 }
 
 .isOff{
@@ -428,11 +223,20 @@ header{
   background-color: var(--acceuil-bg);
   border-radius: 10px;
   border: 1px solid #ccc;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  column-gap: 5px;
   transition: all 0.4s ease;
 }
 
 .quitAndNextBtn .quitBtn:hover{
   background-color: #ccc;
+}
+
+.quitAndNextBtn .quitBtn svg{
+  width: 20px;
+  height: 20px;
 }
 
 .quitAndNextBtn .nextBtn{
@@ -441,9 +245,14 @@ header{
   padding: 15px 100px;
   position: relative;
   overflow: hidden;
-  /* transition: all 0.4s ease; */
+  transition: all 0.4s ease;
   color: #fff;
   z-index: 10;
+  /* visibility: hidden; */
+}
+
+.quitAndNextBtn .nextBtn.btnIsOn{
+  visibility: visible;
 }
 
 .quitAndNextBtn .nextBtn::before{
@@ -491,17 +300,17 @@ header{
 
 .infosAboutChoice .itsLogo{
   padding: 20px;
-  background-color: var(--acceuil-bg);
+  background-color: var(--scienceAndCultureKnlgBg);
   display: flex;
   justify-content: center;
   align-items: center;
   border-radius: 50%;
+  color: var(--violetColorUsed);
 }
 
-.infosAboutChoice .lightRed-bg{
-  /* background-color: var(--lightRedUsed); */
-  color: var(--redColorUsed);
-  background-color: #ffdfdf;
+.currentScoreContainer .itsLogo{
+  background-color: var(--geoAndArtLogoBg);
+  color: var(--greenColorUsed);
 }
 
 .itsLogo{
@@ -524,7 +333,7 @@ header{
   border-radius: 50%;
   background:
     conic-gradient(
-        var(--violetColorUsed), turquoise 270deg,
+        red 270deg,
         #E6E6E6 0deg
     );
   display: flex;
@@ -533,7 +342,6 @@ header{
   text-align: center;
   position: relative;
   overflow: hidden;
-  box-shadow: 1px 1px 1px rgba(0, 0, 0, .2);
 }
 
 .timeContainer::before{
@@ -542,8 +350,7 @@ header{
   height: 90%;
   border-radius: 50%;
   position: absolute;
-  background-color: var(--acceuil-bg);
-  /* background-color: red; */
+  background-color: #fff;
 }
 
 .timeContainer h2{
@@ -551,32 +358,15 @@ header{
 }
 
 
+/* ________Quiz__Animations_________ */
 
-
-#result_page{
-  display: none;
+@keyframes  smoothEnergyQuestion{
+  0% { width: 0; }
+  100% { width: 20%; }
 }
 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-/* //___________AnimationStyles____________// */
-
-@keyframes  smoothNextBtn{
-  0% {  }
-  100% {  }
-}
 

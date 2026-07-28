@@ -4,7 +4,9 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Quiz App</title>
-	<link rel="stylesheet" href="css/quizApp.css">
+	<link rel="stylesheet" href="css/accueil.css">
+	<link rel="stylesheet" href="css/quiz.css">
+	<link rel="stylesheet" href="css/result.css">
 </head>
 <body>
 
@@ -171,44 +173,45 @@
 			<div class="answersContainer">
 				<div class="answerContainer isFalse" tabindex="0">
 					<div class="alphabetLogoContainer">
-						<p class="violetLetter">A</p>
+						<p>A</p>
 					</div>
 					<p class="firstSuggestionContent">Dolisie</p>
 				</div>
 
 				<div class="answerContainer isFalse" tabindex="0">
 					<div class="alphabetLogoContainer">
-						<p class="greenLetter">B</p>
+						<p>B</p>
 					</div>
 					<p class="secondSuggestionContent">Pointe-noir</p>
 				</div>
 
 				<div class="answerContainer isTrue" tabindex="0">
 					<div class="alphabetLogoContainer">
-						<p class="violetLetter">C</p>
+						<p>C</p>
 					</div>
 					<p class="thirdSuggestionContent">Brazzaville</p>
 				</div>
 
 				<div class="answerContainer isFalse" tabindex="0">
 					<div class="alphabetLogoContainer">
-						<p class="greenLetter">D</p>
+						<p>D</p>
 					</div>
 					<p class="forthSuggestionContent">Ouesso</p>
 				</div>
 			</div>
 
 			<div class="explainingContainer isOff">
-				<p class="explainingSentence">Explication: <span class="explainingContent"></span></p>
+				<h3>Did you know that ?</h3>
+				<p class="explainingContent">La capitale du congo est brazzaville</p>
 			</div>
 
 			<div class="quitAndNextBtn">
 				<button class="quitBtn">
-					<!-- <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
   						<path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
-					</svg> -->
-					Quit the quiz
-			</button>
+					</svg>
+					<span>Quit the quiz</span>
+				</button>
 				<button class="nextBtn">Next</button>
 			</div>
 		</section>
@@ -217,7 +220,7 @@
 			<h2>Informations</h2>
 			<div class="infosAboutChoice">
 				<div class="currentCategoryContainer">
-					<div class="categoryLogo itsLogo violetLetter">
+					<div class="categoryLogo itsLogo">
 						LG
 					</div>
 					<div class="currentCategory">
@@ -227,7 +230,7 @@
 				</div>
 
 				<div class="currentScoreContainer">
-					<div class="itsLogo lightRed-bg">
+					<div class="itsLogo">
 						<div class="starLogoContainer">
 							<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles-icon lucide-sparkles">
 								<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>
@@ -236,7 +239,7 @@
 					</div>
 					<div class="currentScore">
 						<p>Score</p>
-						<h4 class="currentScoreContent"></h4>
+						<h4><span class="currentScoreContent">0</span>pts</h4>
 					</div>
 				</div>
 			</div>
@@ -253,7 +256,7 @@
 
 	<!-- third part(result part) -->
 	<div id="result_page">
-		<div class="currentPageContainer">
+		<div class="currentPageContainer quizResultTitle">
 			<p class="currentPageTitle">Quiz result</p>
 		</div>
 
@@ -271,7 +274,7 @@
 			</div>
 
 			<div class="scoreDetailsContainer">
-				<h1>Details for your performances</h1>
+				<h1 class="scoreDetailsTitle">Details of your performances</h1>
 
 				<ul>
 					<li>
@@ -280,7 +283,7 @@
 								<path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/>
 							</svg>
 						</div>
-						<span class="goodAnswersNumber"></span>
+						<h1 class="goodAnswersNumber">3</h1>
 						<p>Good answers</p>
 					</li>
 					<li>
@@ -289,7 +292,7 @@
 								<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>
 							</svg>
 						</div>
-						<span class="badAnswersNumber"></span>
+						<h1 class="badAnswersNumber">2</h1>
 						<p>bad answers</p>
 					</li>
 					<li>
@@ -298,7 +301,7 @@
 								<path d="m10.586 5.414-5.172 5.172"/><path d="m18.586 13.414-5.172 5.172"/><path d="M6 12h12"/><circle cx="12" cy="20" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="4" cy="12" r="2"/>
 							</svg>
 						</div>
-						<span class="pointsNumber"></span>
+						<h1 class="pointsNumber">40pts</h1>
 						<p>Points collected</p>
 					</li>
 					<li>
@@ -307,23 +310,29 @@
   								<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
 							</svg>
 						</div>
-						<span class="usedTime"></span>
+						<h1 class="usedTime">02:28</h1>
 						<p>Used time</p>
 					</li>
 				</ul>
 
 			</div>
 
-			<div class="replayAndBackBtn">
-					<button class="replayBtn">Replay</button>
-					<button class="backBtn">Back to accueil page</button>
-			</div>
-
-			<div class="questionsReviewContainer">
-				<h4>Review of questions</h4>
-			</div>
-
 		</div>
+
+		<div class="replayAndBackBtn">
+			<button class="backBtn">Back to accueil page</button>
+			<button class="replayBtn">
+				<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+  					<path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+  				</svg>
+  				<span>Replay</span>
+  			</button>
+		</div>
+
+		<div class="questionsReviewContainer">
+			<h4>Review of questions</h4>
+		</div>
+
 	</div>
 
 
@@ -355,7 +364,11 @@
 
 
 
-	<script src="js/quizApp.js"></script>
+	<script src="js/navigation.js"></script>
+	<script src="js/accueil.js"></script>
+	<script src="js/data.js"></script>
+	<script src="js/quiz.js"></script>
+	<script src="js/result.js"></script>
 </body>
 </html>
 

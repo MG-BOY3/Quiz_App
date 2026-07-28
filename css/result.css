@@ -1,0 +1,246 @@
+@font-face{
+  font-family: "Inter18pt";
+  src: url("assets/fonts/Inter18pt-Regular.woff2") format("woff2"),
+  url("assets/fonts/Inter18pt-Regular.woff") format("woff");
+   font-weight: 400;
+}
+
+@font-face{
+  font-family: "Poppins";
+  src: url("assets/fonts/Poppins-SemiBold.woff2") format("woff2"),
+  url("assets/fonts/Poppins-SemiBold.woff") format("woff");
+  font-weight: 600;
+}
+
+@font-face{
+  font-family: "Poppins";
+  src: url("assets/fonts/Poppins-Medium.woff2") format("woff2"),
+  url("assets/fonts/Poppins-Medium.woff") format("woff");
+  font-weight: 500;
+}
+
+/* | Élément                                  | Police                     |
+| ---------------------------------------- | -------------------------- |
+| Grand titre ("Testez vos connaissances") | **Outfit Bold**            |
+| Navigation                               | **Poppins Medium**         |
+| Questions                                | **Poppins SemiBold**       |
+| Réponses                                 | **Inter Regular**          |
+| Boutons                                  | **Poppins Medium**         |
+| Statistiques                             | **Plus Jakarta Sans Bold** | */
+
+
+:root{
+    --acceuil-bg: #F5F7FB;
+    --main-game-bg: #F7F6F2;
+    --alphabetContainer-bg: #EEEDFE;
+    --geoAndArtLogoBg: #E0FAFA;
+    --scienceAndCultureKnlgBg: #EEF0FF;
+    --greenColorUsed: #6BD8DE;
+    --violetColorUsed: #5F6ED0;
+    --redColorUsed: #E74242;
+    --lightRedUsed: #F6F4F7;
+    --beautiful-white: #FAF8F3;
+}
+
+#result_page{
+  display: none;
+  height: 100vh;
+  background-color: var(--acceuil-bg);
+  padding-top: 10px;
+}
+
+.quizResultTitle{
+  width: 150px;
+  height: 30px;
+  margin: auto;
+}
+
+.lastWords{
+  text-align: center;
+}
+
+.lastWords h1{
+  margin: 10px 0;
+}
+
+.lastWords p{
+  color: grey;
+}
+
+.resultContainer{
+  max-width: 1200px;
+  width: 98%;
+  height: 400px;
+  background-color: #fff;
+  display: grid;
+  grid-template-columns: 30% 70%;
+  column-gap: 5%;
+  align-items: center;
+  border-radius: 20px;
+  margin: 30px auto;
+  padding: 0 2%;
+  padding-left: 5%;
+  position: relative;
+}
+
+.scoreResultContainer{
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  position: relative;
+  /* background-color: var(--main-game-bg); */
+  background:
+    conic-gradient(
+        var(--violetColorUsed), turquoise, var(--violetColorUsed) 270deg,
+        #E6E6E6 0deg
+    );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.scoreResultContainer::before{
+  content: "";
+  position: absolute;
+  width: 90%;
+  height: 90%;
+  border-radius: 50%;
+  background-color: #fff;
+}
+
+.scoreResultContainer h1,p{
+  position: relative;
+}
+
+.scoreDetailsContainer{
+  padding: 2%;
+  width: 90%;
+  /* height: 80%; */
+  border-radius: 20px;
+  background-color: #fff;
+}
+
+.scoreDetailsContainer .scoreDetailsTitle{
+  position: absolute;
+  left: 15px;
+  top: 5px;
+}
+
+.scoreDetailsContainer ul{
+  margin: 50px 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.scoreDetailsContainer ul li{
+  list-style-type: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  position: relative;
+}
+
+.scoreDetailsContainer ul li::before{
+  content: "";
+  position: absolute;
+  right: -50px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: #ccc;
+}
+
+.yesLogoContainer, .closeLogoContainer, .pointsLogoContainer, .clockLogo{
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.yesLogoContainer, .pointsLogoContainer{
+  background-color: var(--scienceAndCultureKnlgBg);
+  color: var(--violetColorUsed);
+}
+
+.goodAnswersNumber{
+  color: green;
+}
+
+.closeLogoContainer{
+  background-color: var(--lightRedUsed);
+  color: var(--redColorUsed);
+}
+
+.badAnswersNumber{
+  color: var(--redColorUsed);
+}
+
+.pointsNumber{
+  color: var(--violetColorUsed);
+}
+
+.clockLogo{
+  background-color: var(--geoAndArtLogoBg);
+  color: var(--greenColorUsed);
+}
+
+.yesLogoContainer svg{
+  width: 30px;
+  height: 30px;
+}
+
+.scoreDetailsContainer ul li h1{
+  margin: 5px 0;
+}
+
+.scoreDetailsContainer ul li p{
+  color: grey;}
+
+.clockLogo svg{
+  width: 25px;
+  height: 25px;
+}
+
+.replayAndBackBtn{
+  max-width: 1200px;
+  width: 98%;
+  display: flex;
+  justify-content: space-around;
+  column-gap: 25px;
+  margin: auto;
+}
+
+.replayAndBackBtn button{
+  cursor: pointer;
+  padding: 10px 10%;
+  border: none;
+  border-radius: 5px;
+}
+
+.replayAndBackBtn .replayBtn{
+  display: flex;
+  /* justify-content: space-around; */
+  align-items: center;
+  column-gap: 10px;
+  background-color: var(--violetColorUsed);
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+  color: var(--beautiful-white);
+}
+
+.replayAndBackBtn .replayBtn svg{
+  width: 20px;
+  height: 20px;
+}
+
+.replayAndBackBtn .backBtn{
+  background-color: #fff;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+  font-weight: bold;
+  font-size: 14px;
+}
+

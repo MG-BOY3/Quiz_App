@@ -1,21 +1,63 @@
 
+const questionContainer = document.querySelector(".questionContainer");
+const answersContainer = document.querySelectorAll(".answerContainer");
+const quitBtn = document.querySelector('.quitBtn');
+const nextBtn = document.querySelector('.nextBtn');
 
 //______About_The_Progress_Bar________//
 const timeContainer = document.querySelector(".timeContainer");
 let currentSeconde = document.querySelector(".currentSeconde");
 let percent = 35;
 
-timeContainer.style.background =
-`conic-gradient(var(--violetColorUsed) ${percent*3.6}deg,#E6E6E6 0deg)`;
+// _________FUNCTIONS___________//
 
-// setInterval(function gettingDownSecond() {
-// 	currentSeconde.textContent = currentSeconde.textContent -1;
-// 	console.log(currentSeconde);
-// 	// if (currentSeconde.textContent === "0") {
-// 	// 	currentSeconde.textContent = "0";
-// 	// }
-// }, 1000);
-// 
+function fillingQuestionAndAnswers() {
+	dataAboutThisDomain = scienceQuestions();
+	questionContainer.textContent = `${dataAboutThisDomain.theFirst.question}`;
+
+	for (let i = 0; i < suggestions.length; i++) {
+		suggestions[i].textContent = `${dataAboutThisDomain.theFirst.answers[i]}`;
+	}
+}
+
+
+// _________EVENTS__________//
+
+
+// suggestions.forEach(suggestion =>{
+// 	suggestion.addEventListener('click', () => {
+// 		if (suggestion.focus() && suggestion.textContent === "Brazzaville".trim()) {
+// 			console.log('Correct!!');
+// 		}else {
+// 			console.log('False!!');
+// 		}
+		
+// 	})
+// })
+
+
+
+answersContainer.forEach(answerContainer =>{
+	answerContainer.addEventListener('focus', () =>{
+		const suggestion = answerContainer.querySelector(".suggestion");
+		if (suggestion.textContent === 'Brazzaville') {
+			answerContainer.classList.add('isTrue');
+		}else {
+			answerContainer.classList.add('isFalse');
+		}
+		nextBtn.classList.add('nextBtnIsOn');
+	})
+})
+
+
+
+quitBtn.addEventListener("click", () =>{
+	nextChangingPage(main_page, accueil_page);
+})
+
+
+
+
 
 
 

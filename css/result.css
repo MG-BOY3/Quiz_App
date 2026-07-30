@@ -47,7 +47,17 @@
   height: 100vh;
   background-color: var(--acceuil-bg);
   padding-top: 10px;
+  /* transform: translateX(1600px);
+  transition: transform .5s ease; */
 }
+
+/* #result_page.NextPageDisplaying{
+  display: flex;
+}
+
+#result_page.NextPageSlideInAnimation{
+  transform: translateX(0);
+} */
 
 .quizResultTitle{
   width: 150px;

@@ -45,8 +45,11 @@
 #result_page{
   display: none;
   height: 100vh;
-  background-color: var(--acceuil-bg);
-  padding-top: 10px;
+  background: url('/assets/img_bg/result_bg_1.png');
+  background-size: cover;
+  background-position: center;
+  padding-top: 60px;
+  /* margin-top: 40px; */
   /* transform: translateX(1600px);
   transition: transform .5s ease; */
 }
@@ -63,6 +66,13 @@
   width: 150px;
   height: 30px;
   margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  column-gap: 10px;
+  color: var(--violetColorUsed);
+  background-color: var(--scienceAndCultureKnlgBg);
+  border-radius: 20px;
 }
 
 .lastWords{
@@ -81,7 +91,7 @@
   max-width: 1200px;
   width: 98%;
   height: 400px;
-  background-color: #fff;
+  background-color: rgba(255, 255, 255, .5);
   display: grid;
   grid-template-columns: 30% 70%;
   column-gap: 5%;
@@ -116,7 +126,7 @@
   width: 90%;
   height: 90%;
   border-radius: 50%;
-  background-color: #fff;
+  background-color: var(--scienceAndCultureKnlgBg);
 }
 
 .scoreResultContainer h1,p{
@@ -128,7 +138,7 @@
   width: 90%;
   /* height: 80%; */
   border-radius: 20px;
-  background-color: #fff;
+  background: none;
 }
 
 .scoreDetailsContainer .scoreDetailsTitle{
@@ -242,15 +252,24 @@
   color: var(--beautiful-white);
 }
 
-.replayAndBackBtn .replayBtn svg{
+.replayAndBackBtn svg{
   width: 20px;
   height: 20px;
 }
 
 .replayAndBackBtn .backBtn{
+  display: flex;
+  /* justify-content: space-around; */
+  align-items: center;
+  column-gap: 10px;
   background-color: #fff;
   box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
   font-weight: bold;
   font-size: 14px;
+  transition: background-color .4s ease;
+}
+
+.replayAndBackBtn .backBtn:hover{
+  background-color: #ccc;
 }
 

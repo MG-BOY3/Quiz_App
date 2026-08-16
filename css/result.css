@@ -50,17 +50,17 @@
   background-position: center;
   padding-top: 60px;
   /* margin-top: 40px; */
-  /* transform: translateX(1600px);
-  transition: transform .5s ease; */
+  transform: translateX(1600px);
+  transition: transform .5s ease;
 }
 
-/* #result_page.NextPageDisplaying{
-  display: flex;
+.nextPageDisplaying{
+  display: block;
 }
 
-#result_page.NextPageSlideInAnimation{
+.nextPageSlideInAnimation{
   transform: translateX(0);
-} */
+}
 
 .quizResultTitle{
   width: 150px;

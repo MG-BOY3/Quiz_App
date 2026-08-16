@@ -12,6 +12,7 @@ const btnsContainer = document.querySelector('.quitAndNextBtn');
 const categoryLogo = document.querySelector('.categoryLogo');
 const currentCategorycontent = document.querySelector('.currentCategorycontent');
 const scoreLogo = document.querySelector('.scoreLogo');
+const currentScoreContent = document.querySelector('.currentScoreContent');
 
 
 function updateQuestionNumber() {
@@ -27,8 +28,9 @@ const timeLeft = document.querySelector('.timeLeft');
 
 const circumference = progressCircle.getTotalLength();
 const totalTime = 20000;
-let timerId;
 let startTime = null;
+let animationId = null;
+let timerRunning = false;
 
 progressCircle.style.strokeDasharray = circumference;
 progressCircle.style.strokeDashoffset = 0;
@@ -48,21 +50,46 @@ function updateTimer(elapsed) {
     timeLeft.textContent = Math.max(remainingTime, 0);
 }
 
+function startTimer() {
+    startTime = null;
+    timerRunning = true;
+
+    animationId = requestAnimationFrame(animate);
+}
+
 function animate(timestamp) {
+
+    if (!timerRunning) {
+        return;
+    }
+
     if (startTime === null) {
         startTime = timestamp;
     }
 
     const elapsed = timestamp - startTime;
-    const progress = Math.min(elapsed / totalTime, 1);
+
+    const progress = Math.min(
+        elapsed / totalTime,
+        1
+    );
 
     updateProgressBar(progress);
     updateTimer(elapsed);
 
     if (progress < 1) {
-        requestAnimationFrame(animate);
+        animationId = requestAnimationFrame(animate);
     } else {
+        timerRunning = false;
         showingCorrectAnswer();
+    }
+}
+
+function stopTimer() {
+    timerRunning = false;
+
+    if (animationId !== null) {
+        cancelAnimationFrame(animationId);
     }
 }
 
@@ -75,15 +102,21 @@ function resetProgressBar() {
 }
 
 function resetFromScratch() {
+	questionNumber.textContent = 1;
 	//_About_the_question_jauge
 	jauge.style.width = "20%";
+	addingWidthVar = 40;
 
 	fillingQuestionAndAnswers(currentTopic);
+	nextBtn.classList.remove('nextBtnIsOn');
+	questionCounter = 0;
+	currentScoreContent.textContent = 0;
 
 	// __About_The_Progress_Bar__
 	progressCircle.style.strokeDasharray = circumference;
 	progressCircle.style.strokeDashoffset = 0;
 	progressCircle.style.stroke = "var(--violetColorUsed)";
+	stopTimer();
 	startTime = null;
 }
 
@@ -149,11 +182,25 @@ function wrongAnswerLogoAdded(answerContainer) {
 	`;
 }
 
+function removeCorrect_or_wrongLogo() {
+	answersContainer.forEach(option => {
+		if (option.querySelector(".correctAnswerLogoContainer")) {
+			const correctAnswerLogo = option.querySelector(".correctAnswerLogoContainer");
+			correctAnswerLogo.innerHTML = '';
+		}
+
+		if (option.querySelector(".wrongAnswerLogoContainer")) {
+			const wrongAnswerLogo = option.querySelector(".wrongAnswerLogoContainer");
+			wrongAnswerLogo.remove();
+		}
+	})
+}
+
 
 function creatingShowingResultPageBtn() {
-	if (btnsContainer.querySelector('.wrongAnswerLogoContainer')) {
-		return;
-	}
+	// if (btnsContainer.querySelector('.wrongAnswerLogoContainer')) {
+	// 	return;
+	// }
 	btnsContainer.innerHTML = ` 
 		<button class="showingResultBtnStyles">
 			<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
@@ -161,8 +208,15 @@ function creatingShowingResultPageBtn() {
 			</svg>
 			<span>Show Result</span>
 		</button>`;
+
 	btnsContainer.style.justifyContent = 'center';
+	const resultBtn = btnsContainer.querySelector(".showingResultBtnStyles");
+	// console.log(resultBtn);
+    resultBtn.addEventListener("click", () =>{
+    	navigateTo(main_page, result_page);
+    });
 }
+
 
 function updateJauge(addingWidth) {
 	jauge.style.width = `${addingWidth}%`;
@@ -183,100 +237,89 @@ function showingCorrectAnswer() {
 	answersContainer.forEach(answerContainer =>{
 		const suggestion = answerContainer.querySelector(".suggestion");
 		if (suggestion.textContent === allDataAboutThisCategory.correctAnswer) {
-			answerContainer.focus();
+			answerContainer.classList.add('selected', 'isTrue');
+			correctAnswerLogoAdded(answerContainer);
+			nextBtn.classList.add("nextBtnIsOn");
 		}
 	})
+}
+
+function backMoveRemove() {
+	answersContainer.forEach(answerContainer =>{
+		answerContainer.classList.remove(
+			'selected',
+			'isTrue',
+			'isFalse'
+		);
+	});
 }
 
 // _________EVENTS__________//
 
-function backMoveLeftToAnswerPicked(answerContainerFocused) {
-	answersContainer.forEach(answerContainer =>{
-		answerContainer.addEventListener("mouseover", () => {
-			if (answerContainer.classList.contains('litleBackMove')) {
-				answerContainer.classList.remove('litleBackMove');
-			}
-		})
-	});
-}
 
-
-function backMoveRemove() {
-	answersContainer.forEach(answerContainer =>{
-		if (answerContainer.classList.contains('litleBackMove') || answerContainer.classList.contains('isFalse') || answerContainer.classList.contains('isTrue')) {
-			answerContainer.classList.remove('litleBackMove');
-			answerContainer.classList.remove('isTrue');
-			answerContainer.classList.remove('isFalse');
-		}
-	});
-}
-
-
+let optionSelected = false; let counter = 0;
 answersContainer.forEach(answerContainer =>{
 
-	answerContainer.addEventListener('mouseover', () =>{
+	answerContainer.addEventListener('mouseenter', () =>{
 		answerContainer.classList.add('litleBackMove');
 	})
 
-	answerContainer.addEventListener('focus', () =>{
-		if (questionCounter < 5) {
-			const suggestion = answerContainer.querySelector(".suggestion");
-			if (suggestion.textContent === allDataAboutThisCategory.correctAnswer) {
-				answerContainer.classList.add('isTrue');
-				answerContainer.classList.add('litleBackMove');
-				backMoveLeftToAnswerPicked(answerContainer);
-				correctAnswerLogoAdded(answerContainer);
-			}else {
-				answerContainer.classList.add('isFalse');
-				answerContainer.classList.add('litleBackMove');
-				backMoveLeftToAnswerPicked(answerContainer);
-				wrongAnswerLogoAdded(answerContainer);
-			}
-			nextBtn.classList.add('nextBtnIsOn');
+
+
+	answerContainer.addEventListener('click', () =>{
+
+		if (optionSelected) {
 			return;
 		}
-		creatingShowingResultPageBtn();
+
+		optionSelected = true;
+		answerContainer.classList.add('selected');
+		const suggestion = answerContainer.querySelector(".suggestion");
+
+		if (suggestion.textContent === allDataAboutThisCategory.correctAnswer) {
+
+			answerContainer.classList.add('isTrue');
+			correctAnswerLogoAdded(answerContainer);
+			currentScoreContent.textContent = (Number(currentScoreContent.textContent) + 20);
+		}else {
+			answerContainer.classList.add('isFalse');
+			wrongAnswerLogoAdded(answerContainer);
+		}
+		stopTimer();
+		counter++;
+		nextBtn.classList.add('nextBtnIsOn');
+
+		if (counter === 5) {
+			creatingShowingResultPageBtn();
+		}
 	})
 })
 
 
 // ________Back_to_accueil_page________//
-quitBtn.addEventListener("click", () =>{
-	nextChangingPage(main_page, accueil_page);
-	currentPageTitle.textContent = "Acceuil"
-	resetFromScratch();
-})
+// quitBtn.addEventListener("click", () =>{
+// 	nextChangingPage(main_page, accueil_page);
+// 	currentPageTitle.textContent = "Acceuil"
+// 	resetFromScratch();
+// })
 
 
 let addingWidthVar = 40;
 nextBtn.addEventListener("click", () =>{
 	updateQuestionNumber();
 	fillingQuestionAndAnswers(currentTopic);
-	nextBtn.classList.remove("nextBtnIsOn");
 	updateJauge(addingWidthVar);
 	addingWidthVar += 20;
+	optionSelected = false;
 
+	removeCorrect_or_wrongLogo();
 	backMoveRemove();
 	resetProgressBar();
-
-	// if (questionCounter === 5) {
-	// 	console.log("You got it!!!");
-	// 	const resultBtn = document.querySelector('.showingResultBtnStyles');
-	// 	console.log(resultBtn);
-	// 	resultBtn.addEventListener('click', () =>{
-	// 		nextChangingPage(main_page, result_page);
-	// 	});
-	// }
+	startTimer();
+	
+	nextBtn.classList.remove("nextBtnIsOn");
+	// console.log(questionCounter);
 });
-
-// if (questionCounter === 5) {
-// 	const resultBtn = document.querySelector('.showingResultBtnStyles');
-// 	console.log(resultBtn);
-// 	resultBtn.addEventListener('click', () =>{
-// 		nextChangingPage(main_page, result_page);
-// 	});
-// }
-
 
 
 

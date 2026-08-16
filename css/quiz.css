@@ -53,13 +53,14 @@
   transition: transform .5s ease;
 }
 
-#main_page.nextPageDisplaying{
+/* .nextPageDisplaying{
   display: flex;
 }
 
-#main_page.nextPageSlideInAnimation{
+.nextPageSlideInAnimation{
   transform: translateX(0);
 }
+ */
 
 .gameContainer{
   width: 70%;
@@ -127,6 +128,7 @@
   color: var(--beautiful-white);
   font-size: 1.2rem;
   font-weight: bold;
+  box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.1);
   /* text-align: center; */
 }
 
@@ -149,81 +151,28 @@
   transition: transform .4s ease;
 }
 
-.answerContainer:hover.litleBackMove{
+.answerContainer:not(.selected):hover {
+  transform: scale(0.98) translateX(-10px);
+}
+
+.answerContainer.selected {
   transform: translateX(-10px);
 }
 
-.answerContainer:focus.litleBackMove{
-  transform: translateX(-10px);
+.answersContainer:has(.selected) .answerContainer:not(.selected):hover {
+    transform: none;
 }
 
-.answerContainer:focus.isTrue{
+.answerContainer.selected.isTrue{
   border-width: 2px;
   border-color: var(--greenColorUsed);
   background-color: var(--geoAndArtLogoBg);
-  /* color: #000; */
 }
 
-.answerContainer:focus.isFalse{
+.answerContainer.selected.isFalse{
   border-width: 2px;
   border-color: var(--redColorUsed);
   background-color: var(--lightRedUsed);
-}
-
-.answerContainer:focus .suggestion{
-  background: none;
-}
-
-.isTrue:focus p{
-  background-color: var(--greenColorUsed);
-  color: #000;
-}
-
-.isTrue:focus .correctAnswerLogoContainer{
-  position: absolute;
-  top: 50%;
-  bottom: 50%;
-  right: 10px;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  border: 1px solid var(--greenColorUsed);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  transform: translate(-50%, -50%);
-}
-
-.isTrue:focus .correctAnswerLogoContainer svg{
-  color: var(--greenColorUsed);
-}
-
-.isFalse:focus p{
-  background-color: var(--redColorUsed);
-  color: var(--redColorUsed);
-}
-
-.isFalse:focus .wrongAnswerLogoContainer{
-  position: absolute;
-  top: 50%;
-  bottom: 50%;
-  right: 10px;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  border: 1px solid var(--redColorUsed);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  transform: translate(-50%, -50%);
-}
-
-.isFalse:focus .wrongAnswerLogoContainer svg{
-  color: var(--redColorUsed);
-}
-
-.isFalse:focus .alphabetLogoContainer p{
-  color: #fff;
 }
 
 .alphabetLogoContainer p{
@@ -238,8 +187,70 @@
   align-items: center;
 }
 
-.alphabetLogoContainer.greenLetter{
+.selected .suggestion{
+  background: none;
+}
+
+/* .selected p{
+  background-color: var(--greenColorUsed);
+  color: #fff;
+} */
+
+.isTrue .alphabetLogoContainer p{
+  background-color: var(--greenColorUsed);
+  color: #000;
+}
+
+.isTrue .correctAnswerLogoContainer{
+  position: absolute;
+  top: 50%;
+  bottom: 50%;
+  right: 10px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid var(--greenColorUsed);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: translate(-50%, -50%);
+}
+
+.isTrue .correctAnswerLogoContainer svg{
   color: var(--greenColorUsed);
+}
+
+.isTrue p{
+  background-color: var(--greenColorUsed);
+  color: #000;
+}
+
+.isFalse .wrongAnswerLogoContainer{
+  position: absolute;
+  top: 50%;
+  bottom: 50%;
+  right: 10px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid var(--redColorUsed);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: translate(-50%, -50%);
+}
+
+.isFalse p{
+  color: var(--redColorUsed);
+}
+
+.isFalse .wrongAnswerLogoContainer svg{
+  color: var(--redColorUsed);
+}
+
+.isFalse .alphabetLogoContainer p{
+  background-color: var(--redColorUsed);
+  color: #fff;
 }
 
 .isOff{

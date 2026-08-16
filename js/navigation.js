@@ -1,40 +1,33 @@
 
+const pages = {
+    home: document.getElementById("homePage"),
+    quiz: document.querySelector("#quizPage"),
+    result: document.querySelector("#resultPage")
+};
 
-function nextChangingPage(from, to) {
-	if (to.classList.contains('prevPageSlideOutAnimation') && to.classList.contains('prevPageHidden')) {
-		to.classList.remove('prevPageSlideOutAnimation');
-		to.classList.remove('prevPageHidden');
-	}
+console.log(pages);
 
-	if (from.classList.contains('nextPageDisplaying') && from.classList.contains('nextPageSlideInAnimation')) {
-		from.classList.remove('nextPageDisplaying');
-		from.classList.remove('nextPageSlideInAnimation');
-	}
+let currentPage = "home";
 
-	from.classList.add("prevPageSlideOutAnimation");
+function navigateTo(nextPage) {
 
-	from.addEventListener("transitionend", function() {
-		from.classList.add('prevPageHidden');
-		to.classList.add('nextPageDisplaying');
+    const current = pages[currentPage];
+    const next = pages[nextPage];
 
-		requestAnimationFrame(() => {
-       	 to.classList.add("nextPageSlideInAnimation");
-    	});
-	}, { once: true});
+    if (currentPage === nextPage) {
+        return;
+    }
+
+    current.classList.remove("active");
+    current.classList.add("exit-left");
+
+    next.classList.add("active");
+
+    currentPage = nextPage;
 }
 
 
-// function prevChangingPage(from, to) {
-// 	from.classList.add("prevPageSlideOutAnimation");
 
-// 	from.addEventListener("transitionend", function() {
-// 		from.classList.add('prevPageHidden');
-// 		to.classList.add('nextPageDisplaying');
 
-// 		requestAnimationFrame(() => {
-//        	 to.classList.add("nextPageSlideInAnimation");
-//     	});
-// 	}, { once: true});
-// }
 
 

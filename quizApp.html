@@ -46,6 +46,17 @@
  -->
 
 
+ 	<!-- __________Atom__logo_____________
+ 	<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-atom-icon lucide-atom"><circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"/></svg> -->
+
+
+ 	<!-- ___________flash___logo____________
+ 	<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap-icon lucide-zap"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"/></svg> -->
+
+
+ 	<!-- __________question___Mark____logo________
+ 	<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-question-mark-icon lucide-circle-question-mark"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg> -->
+
 	<header>
 		<div class="logoAndTitle">
 			<div class="logoContainer">
@@ -60,9 +71,12 @@
 		</div>
 	</header>
 
-	<div id="accueil_page">
+	<div id="accueil_page" class="page">
 		<div class="game_description">
-			<div class="flashLogo">
+			<div class="flashLogoContainer">
+				<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap-icon lucide-zap">
+					<path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"/>
+				</svg>
 			</div>
 			<h3>Quiz Interactif</h3>
 		</div>
@@ -157,7 +171,7 @@
 	</div>
 
 	<!-- Second part(Main game) -->
-	<div id="main_page">
+	<div id="main_page" class="page">
 		<section class="gameContainer">
 			<div class="gameContainerHeader">
 				<div class="questionsNumberContainer">
@@ -173,28 +187,28 @@
 			</div>
 
 			<div class="answersContainer">
-				<div class="answerContainer" tabindex="0">
+				<div class="answerContainer">
 					<div class="alphabetLogoContainer">
 						<p>A</p>
 					</div>
 					<p class="suggestion firstSuggestionContent">Dolisie</p>
 				</div>
 
-				<div class="answerContainer" tabindex="0">
+				<div class="answerContainer">
 					<div class="alphabetLogoContainer">
 						<p>B</p>
 					</div>
 					<p class="suggestion secondSuggestionContent">Pointe-noir</p>
 				</div>
 
-				<div class="answerContainer" tabindex="0">
+				<div class="answerContainer">
 					<div class="alphabetLogoContainer">
 						<p>C</p>
 					</div>
 					<p class="suggestion thirdSuggestionContent">Brazzaville</p>
 				</div>
 
-				<div class="answerContainer" tabindex="0">
+				<div class="answerContainer">
 					<div class="alphabetLogoContainer">
 						<p>D</p>
 					</div>
@@ -251,7 +265,7 @@
 			<h2>Time</h2>
 			<div class="timerContainer">
 			    <svg>
-			    	<defs>
+			    	<!-- <defs>
        				 	<linearGradient id="progressGradient"
                         x1="0%"
                         y1="0%"
@@ -261,7 +275,7 @@
            			 		<stop offset="50%" stop-color="turquoise"/>
            			 		<stop offset="100%" stop-color="#5F6ED0"/>
        				 	</linearGradient>
-    				</defs>
+    				</defs> -->
 			    	<circle
 			    		class="underBgCircle"
    						cx="60"
@@ -285,7 +299,7 @@
 	</div>
 
 	<!-- third part(result part) -->
-	<div id="result_page">
+	<div id="result_page" class="page">
 		<div class="quizResultTitle">
 			<div class="trophyLogoContainer">
 				<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-medal-icon lucide-medal"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><path d="M8 7h8"/><circle cx="12" cy="17" r="5"/><path d="M12 18v-2h-.5"/></svg>
@@ -370,27 +384,7 @@
 		<div class="questionsReviewContainer">
 			<h4>Review of questions</h4>
 		</div>
-
 	</div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

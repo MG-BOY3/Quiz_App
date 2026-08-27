@@ -14,6 +14,13 @@ const currentCategorycontent = document.querySelector('.currentCategorycontent')
 const scoreLogo = document.querySelector('.scoreLogo');
 const currentScoreContent = document.querySelector('.currentScoreContent');
 
+// _____About_the_stats_result_____
+
+let statsResult = {
+	"goodAnswers": 0,
+	"wrongAnswer": 0,
+	"totalUsedTime": 0,
+}
 
 function updateQuestionNumber() {
 	questionNumber.textContent++;
@@ -48,6 +55,8 @@ function updateTimer(elapsed) {
     	progressCircle.style.stroke = 'red';
     }
     timeLeft.textContent = Math.max(remainingTime, 0);
+    // console.log(remainingTime);
+    statsResult['totalUsedTime'] += remainingTime;
 }
 
 function startTimer() {
@@ -76,12 +85,21 @@ function animate(timestamp) {
 
     updateProgressBar(progress);
     updateTimer(elapsed);
+    // console.log(totalTime - elapsed);
 
     if (progress < 1) {
         animationId = requestAnimationFrame(animate);
     } else {
         timerRunning = false;
         showingCorrectAnswer();
+        ring("quizmind_mauvaise_reponse");
+        statsResult['wrongAnswer']++;
+        counter++;
+
+        if (counter === 5) {
+			creatingShowingResultPageBtn();
+			return;
+		}
     }
 }
 
@@ -182,11 +200,18 @@ function wrongAnswerLogoAdded(answerContainer) {
 	`;
 }
 
+const ring = (songName) => {
+	const audio = new Audio();
+	// audio.src = "/assets/songs/quizmind_mauvaise_reponse.wav";
+	audio.src = `/assets/songs/${songName}.wav`;
+	audio.play();
+}
+
 function removeCorrect_or_wrongLogo() {
 	answersContainer.forEach(option => {
 		if (option.querySelector(".correctAnswerLogoContainer")) {
 			const correctAnswerLogo = option.querySelector(".correctAnswerLogoContainer");
-			correctAnswerLogo.innerHTML = '';
+			correctAnswerLogo.remove();
 		}
 
 		if (option.querySelector(".wrongAnswerLogoContainer")) {
@@ -198,9 +223,7 @@ function removeCorrect_or_wrongLogo() {
 
 
 function creatingShowingResultPageBtn() {
-	// if (btnsContainer.querySelector('.wrongAnswerLogoContainer')) {
-	// 	return;
-	// }
+	
 	btnsContainer.innerHTML = ` 
 		<button class="showingResultBtnStyles">
 			<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
@@ -211,9 +234,14 @@ function creatingShowingResultPageBtn() {
 
 	btnsContainer.style.justifyContent = 'center';
 	const resultBtn = btnsContainer.querySelector(".showingResultBtnStyles");
-	// console.log(resultBtn);
+
     resultBtn.addEventListener("click", () =>{
-    	navigateTo(main_page, result_page);
+    	// ring("quizmind_xp_gagne");
+    	navigateToNextPage('result');
+    	currentPageTitle.textContent = "Result stats";
+    	categoryChosenContent.textContent = currentTopic;
+    	updateScoreBarProgress(statsResult['goodAnswers']);
+    	fillingStatsResult();
     });
 }
 
@@ -237,6 +265,7 @@ function showingCorrectAnswer() {
 	answersContainer.forEach(answerContainer =>{
 		const suggestion = answerContainer.querySelector(".suggestion");
 		if (suggestion.textContent === allDataAboutThisCategory.correctAnswer) {
+			optionSelected = true;
 			answerContainer.classList.add('selected', 'isTrue');
 			correctAnswerLogoAdded(answerContainer);
 			nextBtn.classList.add("nextBtnIsOn");
@@ -281,24 +310,33 @@ answersContainer.forEach(answerContainer =>{
 			answerContainer.classList.add('isTrue');
 			correctAnswerLogoAdded(answerContainer);
 			currentScoreContent.textContent = (Number(currentScoreContent.textContent) + 20);
+			statsResult['goodAnswers']++;
+			ring('quizmind_bonne_reponse');
 		}else {
 			answerContainer.classList.add('isFalse');
 			wrongAnswerLogoAdded(answerContainer);
+			ring("quizmind_mauvaise_reponse");
+			statsResult['wrongAnswer']++;
+
+			showingCorrectAnswer();
 		}
 		stopTimer();
 		counter++;
-		nextBtn.classList.add('nextBtnIsOn');
 
 		if (counter === 5) {
 			creatingShowingResultPageBtn();
+			console.log(statsResult);
+			return;
 		}
+		nextBtn.classList.add('nextBtnIsOn');
 	})
 })
 
 
 // ________Back_to_accueil_page________//
+
 // quitBtn.addEventListener("click", () =>{
-// 	nextChangingPage(main_page, accueil_page);
+// 	navigateToPrevPage(accueil_page);
 // 	currentPageTitle.textContent = "Acceuil"
 // 	resetFromScratch();
 // })
@@ -318,7 +356,6 @@ nextBtn.addEventListener("click", () =>{
 	startTimer();
 	
 	nextBtn.classList.remove("nextBtnIsOn");
-	// console.log(questionCounter);
 });
 
 

@@ -42,25 +42,16 @@
     --beautiful-white: #FAF8F3;
 }
 
-#main_page{ 
-  display: none;
-  height: 100vh;
+#main_page{
+  display: flex; 
   justify-content: center;
   align-items: center;
   column-gap: 20px;
-  background-color: var(--scienceAndCultureKnlgBg);
-  transform: translateX(1600px);
-  transition: transform .5s ease;
+  /* background-color: var(--scienceAndCultureKnlgBg); */
+  background-image: url('/assets/img_bg/quiz_bg.png');
+  background-position: center;
+  background-size: cover;
 }
-
-/* .nextPageDisplaying{
-  display: flex;
-}
-
-.nextPageSlideInAnimation{
-  transform: translateX(0);
-}
- */
 
 .gameContainer{
   width: 70%;
@@ -69,13 +60,14 @@
   border-radius: 20px;
   box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
   overflow: hidden;
-  background-color: #fff;
+  /* background-color: var(--acceuil-bg); */
+  background: rgba(255, 255, 255, .8);
 }
 
 .gameContainerHeader{
   height: 50px;
   /* background-color: var(--acceuil-bg); */
-  background-color: #fff;
+  background-color: rgba(255, 255, 255, .8);
   padding: 10px;
   display: flex;
   justify-content: center;
@@ -191,11 +183,6 @@
   background: none;
 }
 
-/* .selected p{
-  background-color: var(--greenColorUsed);
-  color: #fff;
-} */
-
 .isTrue .alphabetLogoContainer p{
   background-color: var(--greenColorUsed);
   color: #000;
@@ -283,6 +270,7 @@
   justify-content: space-around;
   align-items: center;
   column-gap: 5px;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
   transition: all 0.4s ease;
 }
 
@@ -302,19 +290,24 @@
   overflow: hidden;
   transition: all .4s ease;
   color: #fff;
-  /* z-index: 10; */
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
   visibility: hidden;
 }
 
 .quitAndNextBtn .nextBtn.nextBtnIsOn{
+  /* animation: smoothNextbtnPopup .4s ease; */
   visibility: visible;
+}
+
+.quitAndNextBtn .nextBtn span{
+  position: relative;
 }
 
 .quitAndNextBtn .nextBtn::before{
   content: "";
   position: absolute;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.15);
+  background-color: rgba(0, 0, 0, 0.10);
   transition: all .4s ease;
 }
 
@@ -354,7 +347,7 @@
   /* background-color: var(--acceuil-bg); */
   border-radius: 20px;
   box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
-  background-color: #fff;
+  background-color: rgba(255, 255, 255, .8);
 }
 
 .infosAboutChoice{
@@ -383,9 +376,9 @@
 
 
 .categoryLogo svg{
-    color: var(--violetColorUsed);
-    width: 25px;
-    height: 25px;
+  color: var(--violetColorUsed);
+  width: 25px;
+  height: 25px;
 }
 
 .currentScoreContainer .itsLogo{
@@ -393,7 +386,7 @@
   color: var(--greenColorUsed);
 }
 
-.violetBg{
+/* .violetBg{
   background-color: var(--scienceAndCultureKnlgBg);
   color: var(--violetColorUsed);
 }
@@ -401,7 +394,7 @@
 .greenBg{
   background-color: var(--geoAndArtLogoBg);
   color: var(--greenColorUsed);
-}
+} */
 
 .itsLogo{
   width: 10px;
@@ -417,20 +410,21 @@
 
 .timerContainer {
   position: relative;
-  width: 135px;
-  height: 135px;
+  width: 150px;
+  height: 150px;
   margin: auto;
   display: flex;
   justify-content: center;
   align-items: center;
+  border: 1px solid red;
 }
 
 .timerContainer svg {
-  width: 100%;
-  height: 100%;
-  /* display: flex;
+  /* width: 100%;
+  height: 100%; */
+  display: flex;
   justify-content: center;
-  align-items: center; */
+  align-items: center;
   border: 1px solid blue;
 }
 
@@ -468,7 +462,10 @@
   100% { width: 20%; }
 }
 
-
+@keyframes  smoothNextbtnPopup{
+  0% { visibility: hidden; }
+  100% { visibility: visible; }
+}
 
 
 

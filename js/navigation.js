@@ -1,15 +1,14 @@
 
 const pages = {
-    home: document.getElementById("homePage"),
-    quiz: document.querySelector("#quizPage"),
-    result: document.querySelector("#resultPage")
+    home: document.querySelector("#accueil_page"),
+    quiz: document.querySelector("#main_page"),
+    result: document.querySelector("#result_page")
 };
 
-console.log(pages);
 
 let currentPage = "home";
 
-function navigateTo(nextPage) {
+function navigateToNextPage(nextPage) {
 
     const current = pages[currentPage];
     const next = pages[nextPage];
@@ -27,6 +26,22 @@ function navigateTo(nextPage) {
 }
 
 
+// function navigateToPrevPage(prevPage) {
+
+//     const current = pages[currentPage];
+//     const prev = pages[prevPage];
+
+//     if (currentPage === prevPage) {
+//         return;
+//     }
+
+//     current.classList.remove("active");
+//     current.classList.add("entry-left");
+
+//     prev.classList.add("active");
+
+//     currentPage = prevPage;
+// }
 
 
 

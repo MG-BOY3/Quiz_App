@@ -72,7 +72,8 @@ categoriesContainer.addEventListener('click', (e) => {
 accueil_page.classList.add('active');
 startBtn.addEventListener("click", function() {
 	if (categorySelected) {
-		navigateTo(accueil_page, main_page);
+		navigateToNextPage('quiz');
+		console.log(currentPage);
 		currentPageTitle.textContent = "Quiz Game";
 
 		jauge.classList.add("jaugeAnimation");

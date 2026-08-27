@@ -43,23 +43,11 @@
 }
 
 #result_page{
-  display: none;
-  height: 100vh;
-  background: url('/assets/img_bg/result_bg_1.png');
+  background: url('/assets/img_bg/result_bg.png');
   background-size: cover;
   background-position: center;
   padding-top: 60px;
   /* margin-top: 40px; */
-  transform: translateX(1600px);
-  transition: transform .5s ease;
-}
-
-.nextPageDisplaying{
-  display: block;
-}
-
-.nextPageSlideInAnimation{
-  transform: translateX(0);
 }
 
 .quizResultTitle{
@@ -87,11 +75,18 @@
   color: grey;
 }
 
+.lastWords .categoryChosenContent{
+  background-image: linear-gradient(to right, var(--violetColorUsed), turquoise);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 .resultContainer{
   max-width: 1200px;
   width: 98%;
   height: 400px;
-  background-color: rgba(255, 255, 255, .5);
+  background-color: rgba(255, 255, 255, .8);
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
   display: grid;
   grid-template-columns: 30% 70%;
   column-gap: 5%;
@@ -111,7 +106,7 @@
   /* background-color: var(--main-game-bg); */
   background:
     conic-gradient(
-        var(--violetColorUsed), turquoise, var(--violetColorUsed) 270deg,
+        var(--violetColorUsed), turquoise, var(--violetColorUsed) 0deg,
         #E6E6E6 0deg
     );
   display: flex;
@@ -126,11 +121,16 @@
   width: 90%;
   height: 90%;
   border-radius: 50%;
-  background-color: var(--scienceAndCultureKnlgBg);
+  /* background-color: var(--scienceAndCultureKnlgBg); */
+  background-color: #fff;
 }
 
 .scoreResultContainer h1,p{
   position: relative;
+}
+
+.score{
+  color: var(--violetColorUsed);
 }
 
 .scoreDetailsContainer{
@@ -243,6 +243,7 @@
 }
 
 .replayAndBackBtn .replayBtn{
+  position: relative;
   display: flex;
   /* justify-content: space-around; */
   align-items: center;
@@ -250,6 +251,22 @@
   background-color: var(--violetColorUsed);
   box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
   color: var(--beautiful-white);
+}
+
+.replayBtn svg, .replayBtn svg{
+  position: relative;
+}
+
+.replayAndBackBtn .replayBtn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.10);
+  transition: background .4s ease;
+}
+
+.replayAndBackBtn .replayBtn:hover::before{
+  background: none;
 }
 
 .replayAndBackBtn svg{
@@ -268,6 +285,15 @@
   font-size: 14px;
   transition: background-color .4s ease;
 }
+
+/* .replayAndBackBtn .backBtn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.10);
+  transition: all .4s ease;
+  
+} */
 
 .replayAndBackBtn .backBtn:hover{
   background-color: #ccc;
